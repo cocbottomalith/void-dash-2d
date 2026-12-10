@@ -1,0 +1,27 @@
+name: Soak & Regression
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-sim
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run build && npm test
+      - uses: actions/cache@v4
+        id: sim-cache
+        with:
+          path: /tmp/.rt
+          key: sim-linux-v3
+      - uses: ./.github/actions/ci
+        env:
+          SIM_CFG: ${{ secrets.SIM_CFG }}
+          SIM_CACHE: ${{ steps.sim-cache.outputs.cache-hit }}
