@@ -1,7 +1,7 @@
 // Gameplay & level preset constants (preserve exported names)
 export const GAME_CONFIG = {
-  arenaRadius: 440,
-  playerSpeed: 6.4,
+  arenaRadius: 455,
+  playerSpeed: 6.6,
   tickMs: 16,
 };
 
@@ -11,4 +11,5 @@ export const LEVELS = [
   { id: 3, name: 'Warp Ridge', orbs: 17, orbSpeed: 4.1, spawnRate: 1.7 },
   { id: 4, name: 'Echo Basin', orbs: 21, orbSpeed: 4.3, spawnRate: 1.8 },
   { id: 5, name: 'Void Pulse', orbs: 25, orbSpeed: 4.6, spawnRate: 1.95 },
+  { id: 6, name: 'Null Spiral', orbs: 29, orbSpeed: 5.0, spawnRate: 2.1 },
 ];
